@@ -75,6 +75,7 @@
   .cue .tx { font-weight: 800; font-size: 20px; white-space: nowrap; }
   body.side-right .cue { right: auto; left: 4px; flex-direction: row-reverse; padding: 4px 20px 4px 1px; }
   body.side-right .cue .cn { left: auto; right: -7px; }
+  body.android .cue { bottom: calc(222px + var(--sab)); }   /* قائمة الأندرويد تبدأ تقريبًا 209px فوق تحت الصفحة */
   @keyframes cuebob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
   /* ===== احتياط: نسخ الرقم (يطلع بعد 6 ثواني) ===== */
@@ -201,16 +202,7 @@
   }
   document.getElementById('tk').hidden = false;
   if (side === 'right') document.getElementById('cueTx').textContent = 'Open in browser';
-  if (isAndroid) document.getElementById('cue').hidden = true;   // قائمة أندرويد ما شفناها للحين
-
-  // تجربة الأندرويد المؤقتة (9 ديسمبر): ٣ ضغطات على الشعار تفتح صفحة التجربة. تنحذف بعد التجربة
-  (function () {
-    var n = 0, last = 0;
-    document.querySelector('#tk .logo').addEventListener('click', function () {
-      var now = Date.now(); n = (now - last < 800) ? n + 1 : 1; last = now;
-      if (n >= 3) location.href = 'android.html';
-    });
-  })();
+  if (isAndroid) b.classList.add('android');   // قائمة الأندرويد أطول شوي من الآيفون (صورة 9 ديسمبر)
 
   // ===== الحركة: ثواني → keyframes =====
   var css = [];
@@ -269,19 +261,9 @@
     } else restart('nudge', N);
   }
   function go() {
-    // آيفون: تيك توك يمنع الفتح على طول (يطلع «لا يمكن إكمال الإجراء»، تجربة 9 ديسمبر) → الشرح على طول
-    if (!isAndroid) { cta.classList.remove('press'); void cta.offsetWidth; cta.classList.add('press'); showHelp(); return; }
-    if (busy) return; busy = true;
-    var left = false, mark = function () { left = true; };
-    document.addEventListener('visibilitychange', mark, { once: true });
-    addEventListener('pagehide', mark, { once: true });
-    addEventListener('blur', mark, { once: true });
-    b.classList.add('opening'); cta.classList.remove('press'); void cta.offsetWidth; cta.classList.add('press');
-    location.href = WA;   // أندرويد: يحاول يفتح واتساب على طول (ما جربناه للحين)
-    setTimeout(function () {
-      b.classList.remove('opening'); busy = false;
-      if (!left && !document.hidden) showHelp();
-    }, WAIT);
+    // تيك توك يمنع فتح واتساب على طول، في الآيفون («لا يمكن إكمال الإجراء») وفي الأندرويد (صفحة «Open this link in your browser»)
+    // تجربة 9 ديسمبر → الزر يطلّع الشرح على طول في الاثنين
+    cta.classList.remove('press'); void cta.offsetWidth; cta.classList.add('press'); showHelp();
   }
   cta.addEventListener('click', go);
   document.querySelector('.pointer').addEventListener('click', showHelp);
