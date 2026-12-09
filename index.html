@@ -175,8 +175,8 @@
   var PHONE = '966533333570';
   var MSG = 'السلام عليكم، شفت مقطع يوسف قاري على تيك توك وأبغى أستفسر عن عروض الفنادق';
   var WA = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(MSG);
-  var SAFARI = 'x-safari-https://madatourism.github.io/tiktok/?src=xs';   // يفتح الرابط الأساسي في سفاري (iOS 17+)
-  var WAIT = 1200;                                                         // لو ما طلعنا من الصفحة خلالها، يطلع الشرح
+  // x-safari-https:// جربناه 9 ديسمبر: تيك توك يمنعه، فشلناه
+  var WAIT = 1200;                                                        // لو ما طلعنا من الصفحة خلالها، يطلع الشرح
 
   var ua = navigator.userAgent || '';
   var params = new URLSearchParams(location.search);
@@ -260,13 +260,15 @@
     } else restart('nudge', N);
   }
   function go() {
+    // آيفون: تيك توك يمنع الفتح على طول (يطلع «لا يمكن إكمال الإجراء»، تجربة 9 ديسمبر) → الشرح على طول
+    if (!isAndroid) { cta.classList.remove('press'); void cta.offsetWidth; cta.classList.add('press'); showHelp(); return; }
     if (busy) return; busy = true;
     var left = false, mark = function () { left = true; };
     document.addEventListener('visibilitychange', mark, { once: true });
     addEventListener('pagehide', mark, { once: true });
     addEventListener('blur', mark, { once: true });
     b.classList.add('opening'); cta.classList.remove('press'); void cta.offsetWidth; cta.classList.add('press');
-    if (isAndroid) location.href = WA; else if (isIOS) location.href = SAFARI;
+    location.href = WA;   // أندرويد: يحاول يفتح واتساب على طول (ما جربناه للحين)
     setTimeout(function () {
       b.classList.remove('opening'); busy = false;
       if (!left && !document.hidden) showHelp();
