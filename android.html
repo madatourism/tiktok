@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>تجربة أندرويد</title>
+<style>
+  @font-face { font-family: "Tajawal"; font-weight: 500; font-display: swap; src: url("Tajawal-Medium.ttf") format("truetype"); }
+  @font-face { font-family: "Tajawal"; font-weight: 800; font-display: swap; src: url("Tajawal-ExtraBold.ttf") format("truetype"); }
+  :root { --bg: #0d1522; --gold: #c9a86a; --text: #f4f1ea; --muted: #a9b0bc; --wa: #25d366; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font-family: "Tajawal", -apple-system, "Segoe UI", Tahoma, sans-serif; font-weight: 500; padding: 18px 16px 40px; line-height: 1.6; }
+  h1 { font-size: 22px; font-weight: 800; margin: 4px 0 6px; color: var(--gold); }
+  .warn { background: #3a1d1d; border: 1px solid #a14b4b; border-radius: 12px; padding: 10px 12px; font-size: 16px; margin: 10px 0 16px; }
+  .t { display: block; text-decoration: none; text-align: center; border-radius: 16px; padding: 16px 12px; margin: 12px 0 4px;
+       background: var(--wa); color: #06210f; font-weight: 800; font-size: 20px; }
+  .t small { display: block; direction: ltr; unicode-bidi: isolate; font-weight: 500; font-size: 13px; opacity: .8; }
+  .st { min-height: 24px; font-size: 15px; text-align: center; color: var(--muted); }
+  .note { font-size: 15px; color: var(--muted); margin-top: 18px; }
+  .info { margin-top: 18px; font-size: 12px; color: var(--muted); direction: ltr; text-align: left; word-break: break-all;
+          background: rgba(255,255,255,.05); border-radius: 10px; padding: 10px; }
+  .back { display: inline-block; margin-top: 14px; color: var(--gold); font-size: 16px; }
+</style>
+</head>
+<body>
+  <h1>تجربة فتح واتساب على الأندرويد</h1>
+  <div class="warn">⚠️ <b>لا ترسل الرسالة.</b> اضغط الزر، وشوف هل انفتحت محادثة مدى والرسالة مكتوبة. وبعدها ارجع لهذي الصفحة وجرّب الزر اللي بعده.</div>
+
+  <a id="b1" class="t" href="#">١) رابط واتساب العادي<small>wa.me</small></a>
+  <div id="s1" class="st"></div>
+
+  <a id="b2" class="t" href="#">٢) فتح تطبيق واتساب مباشرة<small>whatsapp://</small></a>
+  <div id="s2" class="st"></div>
+
+  <a id="b3" class="t" href="#">٣) طريقة الأندرويد<small>intent://</small></a>
+  <div id="s3" class="st"></div>
+
+  <p class="note">بعد ما تخلص: ارجع لصفحة تيك توك واضغط النقاط اللي فوق، وصوّر القائمة اللي تطلع.</p>
+
+  <div id="info" class="info"></div>
+  <a class="back" href="./">→ رجوع للصفحة</a>
+
+<script>
+(function () {
+  // صفحة تجربة مؤقتة (9 ديسمبر 2026): تنحذف بعد تجربة الأندرويد
+  var PHONE = '966533333570';
+  var MSG = 'السلام عليكم، شفت مقطع يوسف قاري على تيك توك وأبغى أستفسر عن عروض الفنادق';
+  var T = encodeURIComponent(MSG);
+  var WA = 'https://wa.me/' + PHONE + '?text=' + T;
+  var links = {
+    1: WA,
+    2: 'whatsapp://send?phone=' + PHONE + '&text=' + T,
+    3: 'intent://send?phone=' + PHONE + '&text=' + T + '#Intent;scheme=whatsapp;S.browser_fallback_url=' + encodeURIComponent(WA) + ';end'
+  };
+  [1, 2, 3].forEach(function (i) {
+    var a = document.getElementById('b' + i), s = document.getElementById('s' + i);
+    a.href = links[i];
+    a.addEventListener('click', function () {
+      var left = false, mark = function () { left = true; };
+      document.addEventListener('visibilitychange', mark, { once: true });
+      addEventListener('pagehide', mark, { once: true });
+      addEventListener('blur', mark, { once: true });
+      s.textContent = '…';
+      setTimeout(function () {
+        s.textContent = (left || document.hidden) ? '✅ طلعنا من الصفحة (انفتح شي)' : '❌ ما صار شي';
+      }, 1500);
+    });
+  });
+  var ua = navigator.userAgent || '';
+  var inTikTok = /musical_ly|BytedanceWebview|TikTok|trill_|ByteLocale/i.test(ua);
+  document.getElementById('info').textContent =
+    'inTikTok: ' + inTikTok + ' | ' + ((ua.match(/Android [\d.]+/) || ['?'])[0]) +
+    ' | ByteLocale: ' + ((ua.match(/ByteLocale\/([\w-]+)/) || [, '?'])[1]) + ' | ' + ua;
+})();
+</script>
+</body>
+</html>

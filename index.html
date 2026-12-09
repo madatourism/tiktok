@@ -203,6 +203,15 @@
   if (side === 'right') document.getElementById('cueTx').textContent = 'Open in browser';
   if (isAndroid) document.getElementById('cue').hidden = true;   // قائمة أندرويد ما شفناها للحين
 
+  // تجربة الأندرويد المؤقتة (9 ديسمبر): ٣ ضغطات على الشعار تفتح صفحة التجربة. تنحذف بعد التجربة
+  (function () {
+    var n = 0, last = 0;
+    document.querySelector('#tk .logo').addEventListener('click', function () {
+      var now = Date.now(); n = (now - last < 800) ? n + 1 : 1; last = now;
+      if (n >= 3) location.href = 'android.html';
+    });
+  })();
+
   // ===== الحركة: ثواني → keyframes =====
   var css = [];
   function anim(sel, name, T, stops) {
